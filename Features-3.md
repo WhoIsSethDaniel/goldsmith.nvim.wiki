@@ -17,3 +17,5 @@ occurs. You can also set this to happen every time you save the file.
 The following screencast first shows switching to the 'alternate' file using ":GoAlt!" (the exclamation point is needed since the alternate file does not yet exist). A window appears with a new buffer that can be used for editing the alternate file. The user then enters ":GoAddTest" which generates a new stub test for the function the cursor is currently on. The user enters ":e!" in the alternate window and the newly generated test appears. The user then enters ":GoAlt" to go back to the code file.
 
 ![Goldsmith goformat example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-goalt-goaddtest-1.gif)
+
+[GO TO PAGE 4  --->](https://github.com/WhoIsSethDaniel/goldsmith.nvim/wiki/Features-4)
