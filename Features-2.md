@@ -20,3 +20,5 @@ command and net/http is added to the imports list. The user removes the code, ru
 list.
 
 ![Goldsmith manual goimports example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-goimports-2.gif)
+
+[GO TO PAGE 3  --->](https://github.com/WhoIsSethDaniel/goldsmith.nvim/wiki/Features-3)
