@@ -22,20 +22,4 @@ to the code from the http package. Upon save the imports line us updated to incl
 
 ![Goldsmith goimports on save exmample](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-goimports-1.gif)
 
-# Symbol Highlighting
-
-The following shows Goldsmith's ability to highlight the symbol underneath the cursor. This can be turned on by default, but for this demo
-it is turned off until the user enters ":GoSymHighlightOn" and you see that, as the user moves around, the symbol under the cursor is 
-highlighted throughout the code. (sorry for the poor highlighting, the theme being used only underlines the symbol.) When the user enters
-":GoSymHighlightOff" the symbol highlighting is turned off.
-
-![Goldsmith symbol highlighting](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-symhighlight-1.gif)
-
-# Documentation and Help
-
-The following shows Goldsmith's :GoDoc and :GoHelp commands. First the user enters ":GoDoc" and uses tab-completion to find the "io" package and then uses tab-completion to find the "ReadFull" method. A window appears with the documentation for io.ReadFull. The user then enters ":GoHelp" and uses tab-completion to find the "environment" topic. The help window changes to show the help page about the environment.
-
-![Goldsmith help and documentation](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-help-1.gif)
-
-
 [GO TO PAGE 2  --->](https://github.com/WhoIsSethDaniel/goldsmith.nvim/wiki/Features-2)
