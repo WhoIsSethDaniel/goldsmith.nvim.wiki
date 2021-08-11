@@ -116,6 +116,11 @@ require'goldsmith'.config({
            }
        }
      end
+  },
+  null = {
+    config  = function()
+      return { sources = { fmt.stylua, diag.vint } }
+    end
   }
 })
 
@@ -159,6 +164,11 @@ require'goldsmith'.config({
            }
        }
      end
+  },
+  null = {
+    config  = function()
+      return { sources = { fmt.stylua, diag.shellcheck, fmt.shfmt } }
+    end
   }
 })
 
@@ -172,7 +182,7 @@ local function setup_servers()
 
   -- add manually installed servers
   table.insert(servers, 'null-ls')
-  table.insert(servesr, 'clangd')
+  table.insert(servers, 'clangd')
 
   for _, server in pairs(servers) do
     if not require('goldsmith').setup(server) then
