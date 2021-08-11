@@ -49,7 +49,7 @@ require'goldsmith'.config({
          cmd = { "gopls" },
          settings = {
            gopls = {
-             gofumpt = false
+             gofumpt = false,
              codelenses = {
                gc_details = false
              }
@@ -95,6 +95,95 @@ Goldsmith will do this for you.
 
 If you are also using lspinstall you will still want to call its setup().
 
+# Complete Examples
+## Without lspinstall
+If we want Goldsmith to configure our Go-related servers, but we also have other servers that
+we do want lspconfig to configure. All servers are installed manually.
+
+The below assumes the following servers are installed manually: gopls, efm, null-ls, clangd.
+```lua
+require'goldsmith'.config({
+  gopls = {
+     config = function()
+       return {
+         settings = {
+           gopls = {
+             gofumpt = false,
+             semanticTokens = true,
+             codelenses = {
+               gc_details = false
+             }
+           }
+       }
+     end
+  }
+})
+
+[...]
+
+local function setup_servers()
+  local servers = { 'gopls', 'efm', 'null-ls', 'clangd' }
+  for _, server in pairs(servers) do
+    if not require('goldsmith').setup(server) then
+      local config = get_config(server)
+      require('lspconfig')[server].setup(config)
+    end
+  end
+end
+
+setup_servers()
+```
+The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
+One important thing to note is that require('goldsmith').setup(server) in the above will return *false* if the given
+server is not one that Goldsmith is familiar with. It returns true otherwise.
 
 
+## With lspinstall
+If we want Goldsmith to configure our Go-related servers, but we also have other servers that
+we do want lspconfig to configure *and* we have lspinstall installed. 
 
+The below assumes the following servers are installed by lspinstall: gopls, efm.
+The below assumes the following servers are installed manually: null-ls, clangd.
+```lua
+require'goldsmith'.config({
+  gopls = {
+     config = function()
+       return {
+         settings = {
+           gopls = {
+             gofumpt = false,
+             semanticTokens = true,
+             codelenses = {
+               gc_details = false
+             }
+           }
+       }
+     end
+  }
+})
+
+[...]
+
+local function setup_servers()
+  require('lspinstall').setup()
+
+  -- get all installed servers
+  local servers = require('lspinstall').installed_servers()
+
+  -- add manually installed servers
+  table.insert(servers, 'null-ls')
+  table.insert(servesr, 'clangd')
+
+  for _, server in pairs(servers) do
+    if not require('goldsmith').setup(server) then
+      local config = get_config(server)
+      require('lspconfig')[server].setup(config)
+    end
+  end
+end
+
+setup_servers()
+```
+The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
+One thing to note is that require('goldsmith').setup(server) in the above will return *false* if the given
+server is not one that Goldsmith is familiar with. It returns true otherwise.
