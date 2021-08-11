@@ -36,3 +36,6 @@ highlighted throughout the code. (sorry for the poor highlighting, the theme bei
 The following shows Goldsmith's :GoDoc and :GoHelp commands. First the user enters ":GoDoc" and uses tab-completion to find the "io" package and then uses tab-completion to find the "ReadFull" method. A window appears with the documentation for io.ReadFull. The user then enters ":GoHelp" and uses tab-completion to find the "environment" topic. The help window changes to show the help page about the environment.
 
 ![Goldsmith help and documentation](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-help-1.gif)
+
+
+[GO TO PAGE 2  --->](https://github.com/WhoIsSethDaniel/goldsmith.nvim/wiki/Features-2)
