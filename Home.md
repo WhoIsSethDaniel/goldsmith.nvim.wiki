@@ -1,4 +1,4 @@
-# Welcome to the Goldsmith wiki.
+# Welcome to the Goldsmith wiki
 
 ## Reporting Problems / Asking Questions
 Goldsmith is very new. It works for the author, but does it work for you? If not, please consider [asking a 
