@@ -1,1 +1,100 @@
-1
+This page provides examples of configuring Goldsmith with particular emphasis on the ways in which the supported LSP servers can 
+be configured. The Goldsmith [help documentation](https://github.com/WhoIsSethDaniel/goldsmith.nvim/blob/main/doc/goldsmith.txt) gives a bit more technical detail about how it all works, including defaults configured for each server.
+
+All code samples are in Lua. If you are using Vimscript for configuration you can simply wrap all Lua code in a Lua here-doc. e.g.:
+```vim
+lua<<EOF
+...lua code...
+EOF
+```
+# Supported LSP Servers
+At the time of this writing Goldsmith supports two LSP servers: gopls and null-ls.
+
+# Basic Configuration
+## Configure Everything For Me 
+```lua
+require 'goldsmith'.config()
+```
+This will configure all supported LSP servers automatically. This includes running lspconfig[server].setup() for server
+Goldsmith configures. If you already have configuration for gopls and/or null-ls this is likely not what you want to do.
+You especially never want to run lspconfig[server].setup() more than once on the same server.
+
+If you are also using lspinstall you will still want to call its setup().
+
+## Configure Nothing For Me
+```lua
+require 'goldsmith'.config({ autoconfig = false })
+```
+This turns off auto configuration. Turning off auto configuration will ensure that Goldsmith will not attempt to configure
+any supported LSP servers. It also means that at least a few features will not be supported. 
+
+If you are also using lspinstall you will still want to call its setup().
+
+# More Complex Configurations
+You can pass complete configurations for gopls and null-ls to Goldsmith. Some editing will be done by Goldsmith but no value
+you pass in will be changed. Any conflict between what Goldsmith wants to set and what the user passes in will always favor
+the user's configuration. 
+
+Configurations may be passed as tables or as functions that must return a table. It is recommended to use functions for highly
+dynamic configurations. 
+
+## Custom gopls Configuration
+If you want to pass a pre-existing gopls configuration to gopls or you simply want to slightly tweak the Goldsmith configuration
+for gopls you can do this:
+```lua
+require'goldsmith'.config({
+  gopls = {
+     config = function()
+       return {
+         cmd = { "gopls" },
+         settings = {
+           gopls = {
+             gofumpt = false
+             codelenses = {
+               gc_details = false
+             }
+           }
+       }
+     end
+  }
+})
+```
+The above sets the server command for `gopls` to the plain `gopls` with no arguments. It also changes the Goldsmith defaults for
+gofumpt and codelenses.gc_details.
+
+You can pass anything that you would have also passed to lspconfig. 
+
+When you pass configuration to Goldsmith you *do not* (and *should not*) need to call lspconfig's setup() function for that server.
+Goldsmith will do this for you.
+
+If you are also using lspinstall you will still want to call its setup().
+
+## Custom null-ls Configuration
+If you want to pass a pre-existing null-ls configuration to null-ls or you simply want to slightly tweak the Goldsmith configuration
+for null-ls you can do this:
+```lua
+require'goldsmith'.config({
+  null = {
+    config = {
+      sources = { 
+        fmt.stylua,
+        fmt.shfmt.with { args = { '-i=4', '-ci', '-s', '-bn' } },
+        diag.vint,
+        diag.shellcheck
+    }
+  }
+})
+```
+The above tells null-ls to run a number of other formatters and linters that the user is interested in. Goldsmith will add the
+appropriate Go-related formatters and linters to the configuration and then will call lspconfig's setup() function.
+
+You can pass anything that you would have also passed to lspconfig. 
+
+When you pass configuration to Goldsmith you *do not* (and *should not*) need to call lspconfig's setup() function for that server.
+Goldsmith will do this for you.
+
+If you are also using lspinstall you will still want to call its setup().
+
+
+
+
