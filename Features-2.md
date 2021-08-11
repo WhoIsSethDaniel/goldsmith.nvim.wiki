@@ -12,3 +12,11 @@ Neovim has a very useful system for checking the health of a particular plugin o
 
 ![Goldsmith checkhealth example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-checkhealth-1.gif)
 
+# Manual formatting using :GoFormat
+
+The following screencast shows manual formatting uses two different formatters: gopls and golines. gopls does most of the work, but golines
+will reformat lines that are too long (in this case the line length is set to 100). The user simply enters ":GoFormat" and the formatting
+occurs. You can also set this to happen every time you save the file.
+
+![Goldsmith goformat example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-goformat-1.gif)
+
