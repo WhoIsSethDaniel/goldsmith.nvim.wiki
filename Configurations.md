@@ -10,6 +10,9 @@ EOF
 # Supported LSP Servers
 At the time of this writing Goldsmith supports two LSP servers: gopls and null-ls.
 
+# Defaults
+Goldsmith can configure all services for you, and even when it doesn't do all the work it can edit your configuration. See the [defaults](https://github.com/WhoIsSethDaniel/goldsmith.nvim/wiki/Goldsmith-LSP-Defaults) page for information on the defaults that Goldsmith provides.
+
 # Basic Configuration
 ## Configure Everything For Me 
 ```lua
