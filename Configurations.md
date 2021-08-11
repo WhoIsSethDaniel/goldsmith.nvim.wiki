@@ -15,9 +15,9 @@ At the time of this writing Goldsmith supports two LSP servers: gopls and null-l
 ```lua
 require 'goldsmith'.config()
 ```
-This will configure all supported LSP servers automatically. This includes running lspconfig[server].setup() for server
+This will configure all supported LSP servers automatically. This includes running lspconfig's setup() for each server
 Goldsmith configures. If you already have configuration for gopls and/or null-ls this is likely not what you want to do.
-You especially never want to run lspconfig[server].setup() more than once on the same server.
+You especially never want to run lspconfig's setup() more than once on the same server.
 
 If you are also using lspinstall you will still want to call its setup().
 
