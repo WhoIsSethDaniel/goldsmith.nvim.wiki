@@ -201,3 +201,8 @@ setup_servers()
 The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
 One thing to note is that require('goldsmith').setup(server) in the above will return *false* if the given
 server is not one that Goldsmith is familiar with. It returns true otherwise.
+
+# Reporting Problems / Asking Questions
+Goldsmith is very new. It works for the author, but does it work for you? If not, please consider [asking a 
+question](https://github.com/WhoIsSethDaniel/goldsmith.nvim/discussions) or [reporting a
+problem](https://github.com/WhoIsSethDaniel/goldsmith.nvim/issues).
