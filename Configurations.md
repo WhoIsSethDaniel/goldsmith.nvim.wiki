@@ -54,6 +54,7 @@ require'goldsmith'.config({
                gc_details = false
              }
            }
+         }
        }
      end
   }
@@ -81,6 +82,7 @@ require'goldsmith'.config({
         fmt.shfmt.with { args = { '-i=4', '-ci', '-s', '-bn' } },
         diag.vint,
         diag.shellcheck
+      }
     }
   }
 })
@@ -114,6 +116,7 @@ require'goldsmith'.config({
                gc_details = false
              }
            }
+         }
        }
      end
   },
@@ -162,6 +165,7 @@ require'goldsmith'.config({
                gc_details = false
              }
            }
+         }
        }
      end
   },
