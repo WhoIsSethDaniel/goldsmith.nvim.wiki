@@ -25,3 +25,9 @@ occurs. You can also set this to happen every time you save the file.
 The following screencast first shows switching to the 'alternate' file using ":GoAlt!" (the exclamation point is needed since the alternate file does not yet exist). A window appears with a new buffer that can be used for editing the alternate file. The user then enters ":GoAddTest" which generates a new stub test for the function the cursor is currently on. The user enters ":e!" in the alternate window and the newly generated test appears. The user then enters ":GoAlt" to go back to the code file.
 
 ![Goldsmith goformat example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-goalt-goaddtest-1.gif)
+
+# Struct Tag Editing
+
+The following screencast shows how struct tags can be edited using Goldsmith. First the user visually selects two structures and enters the command ":GoAddTags". This adds the default 'json' tags to both structs. Then, within the first struct, the user enters ":GoAddTag xml" which adds XML tags to the first struct. The user then navigates to the second struct and enters ":GoClearTags" which will clear all tags for the surrounding struct. The user navigates back to the first struct and enters ":GoRemoveTags json" which removes the JSON tags for that struct.
+
+![Goldsmith struct tag editing example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-structtag-1.gif)
