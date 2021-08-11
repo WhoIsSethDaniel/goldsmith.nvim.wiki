@@ -15,3 +15,12 @@ that will show which packages are out-of-date. The user will move up and down th
 for each of the needs-to-be-updated packages. Running the code action will update the package.
 
 ![Goldsmith Go module update example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-modcheck-1.gif)
+
+# Run goimports on save
+
+The following shows Goldsmith instructing gopls to run goimports when the file is being saved. You can see the user add something 
+to the code from the http package. Upon save the imports line us updated to include the net/http package.
+
+![Goldsmith goimports on save exmample](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-goimports-1.gif)
+
+
