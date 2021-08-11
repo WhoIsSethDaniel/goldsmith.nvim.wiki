@@ -6,3 +6,12 @@ to run that lens. You will then notice that various details about what variables
 virtual text completely.
 
 ![Goldsmith Codelens example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-codelens-1.gif)
+
+# Go Module Check-for-updates
+
+The following demonstrates the basic go.mod support that Goldsmith has. Codelens support will also allow you to do this using the 
+:CodeLens* commands, but for this demo the codelens support is turned off. The user will type ":GoModCheck" and virtual text will appear
+that will show which packages are out-of-date. The user will move up and down the list of packages to show that a code action is available
+for each of the needs-to-be-updated packages. Running the code action will update the package.
+
+![Goldsmith Go module update example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-modcheck-1.gif)
