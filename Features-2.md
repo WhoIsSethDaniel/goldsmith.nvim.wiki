@@ -6,3 +6,9 @@ list.
 
 ![Goldsmith manual goimports example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-goimports-2.gif)
 
+# Use :checkhealth to check Goldsmith setup
+
+Neovim has a very useful system for checking the health of a particular plugin or system. Goldsmith takes advantage of this system by having checkhealth check the status of supported and optional plugins, LSP servers, and external tools. This screencast shows the output of running ":checkhealth goldsmith".
+
+![Goldsmith checkhealth example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-checkhealth-1.gif)
+
