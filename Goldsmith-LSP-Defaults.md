@@ -34,9 +34,8 @@ Some of the settings Goldsmith will set are dependent on the version of gopls. T
 # root_dir
 For gopls this is set to 
 ```lua
-util.root_pattern('go.mod', '.git')
+require('lspconfig.util').root_pattern('go.work', 'go.mod', '.git')
 ```
-Soon 'go.work' may be added to the list of root patterns.
 
 # capabilities
 A default set of capabilities is set using vim.lsp.protocol.make_client_capabilities(). 
