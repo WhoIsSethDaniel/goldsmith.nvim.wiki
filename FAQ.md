@@ -10,3 +10,7 @@ There are good options for debugging already and there is little reason to add b
 Two good options for debugging Go code are:
 * [nvim-dap](https://github.com/mfussenegger/nvim-dap)
 * [vimspector](https://github.com/puremourning/vimspector)
+
+# :checkhealth mentions vim-test and vim-ultest, but Goldsmith uses neither. What gives?
+
+It is intended for Goldsmith to integrate in some way with these two testing plugins and for the current :GoTest to be a frontend to one or the other. This is being worked on, but slowly.
