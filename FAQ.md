@@ -1,7 +1,11 @@
 # X isn't working like I think it should. Have I found a bug? Is this intended?
 
-Please ask questions [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim/discussions).  Often it is best to start off asking a question and, if it is discovered to be a bug, file a bug report.
+Please ask questions [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim/discussions). Often it is best to start off asking a question and, if it is discovered to be a bug, file a bug report.
 To file a bug report go [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim/issues).
+
+# I have a feature request.
+
+Please submit feature requests [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim/discussions).
 
 # Why no debugging? What should be used for debugging?
 
@@ -14,3 +18,9 @@ Two good options for debugging Go code are:
 # :checkhealth mentions vim-test and vim-ultest, but Goldsmith uses neither. What gives?
 
 It is intended for Goldsmith to integrate in some way with these two testing plugins and for the current :GoTest to be a frontend to one or the other. This is being worked on, but slowly.
+
+# Goldsmith does not change directory to my project's root. Why not?
+
+There are a number of very good plugins that do this already. Two that come to mind:
+* [vim-rooter](https://github.com/airblade/vim-rooter)
+* [project.nvim](https://github.com/ahmedkhalf/project.nvim)
