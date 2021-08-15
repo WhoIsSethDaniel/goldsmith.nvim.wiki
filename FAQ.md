@@ -24,3 +24,8 @@ It is intended for Goldsmith to integrate in some way with these two testing plu
 There are a number of very good plugins that do this already. Two that come to mind:
 * [vim-rooter](https://github.com/airblade/vim-rooter)
 * [project.nvim](https://github.com/ahmedkhalf/project.nvim)
+
+# Auto-completion does not work / There is no auto-completion / There is no method completion / There are no suggestions
+
+You may need to install a completion plugin. One suggestion is:
+* [nvim-compe](https://github.com/hrsh7th/nvim-compe)
