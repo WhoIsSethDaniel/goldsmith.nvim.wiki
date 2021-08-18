@@ -27,5 +27,7 @@ There are a number of very good plugins that do this already. Two that come to m
 
 # Auto-completion does not work / There is no auto-completion / There is no method completion / There are no suggestions
 
-You may need to install a completion plugin. One suggestion is:
+You can set completion.omni=true in your Goldsmith configuration. This is not actually recommended unless you like the built-in Neovim completion.
+
+You may want to install a completion plugin. One suggestion is:
 * [nvim-compe](https://github.com/hrsh7th/nvim-compe)
