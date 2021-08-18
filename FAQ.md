@@ -19,6 +19,11 @@ Two good options for debugging Go code are:
 
 It is intended for Goldsmith to integrate in some way with these two testing plugins and for the current :GoTest to be a frontend to one or the other. This is being worked on, but slowly.
 
+# :checkhealth mentions a plugin named FixCursorHold. Why do I need this?
+
+There is a bug in recent Neovim (see [here](https://github.com/neovim/neovim/issues/12587)) that affects the CursorHold and CursorHoldI events. Goldsmith makes use of these events and if they are broken some of Goldsmith
+will not work as intended. This plugin fixes this problem. 
+
 # Goldsmith does not change directory to my project's root. Why not?
 
 There are a number of very good plugins that do this already. Two that come to mind:
