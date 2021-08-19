@@ -34,7 +34,7 @@ Some of the settings Goldsmith will set are dependent on the version of gopls. T
 # root_dir
 For gopls this is set to 
 ```lua
-require('lspconfig.util').root_pattern('go.work', 'go.mod', '.git')
+require('lspconfig.util').root_pattern('go.work', 'go.mod', '.git') or require('lspconfig.util').path.dirname(fname)
 ```
 
 # capabilities
@@ -70,3 +70,4 @@ local on_attach = function(client, bufnr)
   vim.api.nvim_buf_set_keymap(bufnr, 'n', '<leader>f', '<cmd>lua vim.lsp.buf.formatting_seq_sync()<CR>', opts)
 end
 ```
+Please read about the set_buffer_mappings() function in the Goldsmith vim help documentation (:h goldsmith-set_buffer_mappings()).
