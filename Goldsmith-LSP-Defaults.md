@@ -18,16 +18,16 @@ For gopls this field is set to:
 For gopls this is the gopls specific configuration. Goldsmith will set a number of defaults or will add some things to a provided configuration. If there are conflicts between the user configuration and the settings Goldsmith wants to set the user configuration wins.
 Some of the settings Goldsmith will set are dependent on the version of gopls. The following is what will be set for version 0.7.1:
 ```lua
-{ 
-  diagnosticsDelay = '500ms',                                                                                                                                                                                               
-  experimentalPostfixCompletions = true,                                                                                                                                                                                                           
+{
+  diagnosticsDelay = '500ms',
+  experimentalPostfixCompletions = true,
   experimentalUseInvalidMetadata = true,
-  gofumpt = true,                                                                                                                                                                                                                                                               
-  staticcheck = true,                                                                                                                                                                                                                                                           
-  usePlaceholders = true,                                                                                                                                                                                                                                                       
-  codelenses = {                                                                                                                                                                                                                                                                     
-    gc_details = true,                                                                                                                                                                                                                                                          
-  },     
+  gofumpt = true,
+  staticcheck = true,
+  usePlaceholders = true,
+  codelenses = {
+    gc_details = true,
+  },
 }
 ```
 

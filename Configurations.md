@@ -24,6 +24,8 @@ You especially never want to run lspconfig's setup() more than once on the same 
 
 If you are also using lspinstall you will still want to call its setup().
 
+If you are using nvim-lsp-installer Goldsmith will call its setup() for you (examples below).
+
 ## Configure Nothing For Me
 ```lua
 require 'goldsmith'.config({ autoconfig = false })
@@ -46,6 +48,7 @@ If you want to pass a pre-existing gopls configuration to gopls or you simply wa
 for gopls you can do this:
 ```lua
 require'goldsmith'.config({
+  ...
   gopls = {
      config = function()
        return {
@@ -60,7 +63,8 @@ require'goldsmith'.config({
          }
        }
      end
-  }
+  },
+  ...
 })
 ```
 The above sets the server command for `gopls` to the plain `gopls` with no arguments. It also changes the Goldsmith defaults for
@@ -78,6 +82,7 @@ If you want to pass a pre-existing null-ls configuration to null-ls or you simpl
 for null-ls you can do this:
 ```lua
 require'goldsmith'.config({
+  ...
   null = {
     config = {
       sources = { 
@@ -87,7 +92,8 @@ require'goldsmith'.config({
         diag.shellcheck
       }
     }
-  }
+  },
+  ...
 })
 ```
 The above tells null-ls to run a number of other formatters and linters that the user is interested in. Goldsmith will add the
@@ -101,13 +107,14 @@ Goldsmith will do this for you.
 If you are also using lspinstall you will still want to call its setup().
 
 # Complete Examples
-## Without lspinstall
-If we want Goldsmith to configure our Go-related servers, but we also have other servers that
-we do want lspconfig to configure. All servers are installed manually.
+## With just lspconfig
+Scenario: We want Goldsmith to configure our Go-related servers, but we also have other servers that
+we want lspconfig to configure. All servers are installed manually.
 
 The below assumes the following servers are installed manually: gopls, efm, null-ls, clangd.
 ```lua
 require'goldsmith'.config({
+  ...
   gopls = {
      config = function()
        return {
@@ -127,7 +134,8 @@ require'goldsmith'.config({
     config  = function()
       return { sources = { fmt.stylua, diag.vint } }
     end
-  }
+  },
+  ...
 })
 
 [...]
@@ -136,7 +144,7 @@ local function setup_servers()
   local servers = { 'gopls', 'efm', 'null-ls', 'clangd' }
   for _, server in pairs(servers) do
     if not require('goldsmith').setup(server) then
-      local config = get_config(server)
+      local config = get_config(server) 
       require('lspconfig')[server].setup(config)
     end
   end
@@ -150,13 +158,14 @@ server is not one that Goldsmith is familiar with. It returns true otherwise.
 
 
 ## With lspinstall
-If we want Goldsmith to configure our Go-related servers, but we also have other servers that
+Scenario: We want Goldsmith to configure our Go-related servers, but we also have other servers that
 we do want lspconfig to configure *and* we have lspinstall installed. 
 
 The below assumes the following servers are installed by lspinstall: gopls, efm.
 The below assumes the following servers are installed manually: null-ls, clangd.
 ```lua
 require'goldsmith'.config({
+  ...
   gopls = {
      config = function()
        return {
@@ -176,7 +185,8 @@ require'goldsmith'.config({
     config  = function()
       return { sources = { fmt.stylua, diag.shellcheck, fmt.shfmt } }
     end
-  }
+  },
+  ...
 })
 
 [...]
@@ -204,6 +214,65 @@ setup_servers()
 The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
 One thing to note is that require('goldsmith').setup(server) in the above will return *false* if the given
 server is not one that Goldsmith is familiar with. It returns true otherwise.
+
+## With nvim-lsp-installer
+Scenario: We want Goldsmith to configure our Go-related servers, but we also have other servers that
+we do want lspconfig to configure *and* we have nvim-lsp-installer installed. 
+
+The below assumes the following servers are installed by nvim-lsp-installer: gopls, efm.
+The below assumes the following servers are installed manually: null-ls, clangd.
+```lua
+require'goldsmith'.config({
+  ...
+  gopls = {
+     config = function()
+       return {
+         settings = {
+           gopls = {
+             gofumpt = false,
+             semanticTokens = true,
+             codelenses = {
+               gc_details = false
+             }
+           }
+         }
+       }
+     end
+  },
+  null = {
+    config  = function()
+      return { sources = { fmt.stylua, diag.shellcheck, fmt.shfmt } }
+    end
+  },
+  ...
+})
+
+[...]
+
+local function setup_servers()
+  local servers = require'nvim-lsp-installer'.get_installed_servers()
+
+  for _, server in pairs(servers) do
+    if not require('goldsmith').setup(server.name) then
+      local config = get_config(server.name)
+      server:setup(config)
+    end
+  end
+  require('goldsmith').setup 'null-ls'
+end
+
+setup_servers()
+```
+The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
+One thing to note is that require('goldsmith').setup(server) in the above will return *false* if the given
+server is not one that Goldsmith is familiar with. It returns true otherwise.
+
+Also notice the last line of the setup_servers() function calls setup() explicitly on null-ls. This is 
+required since nvim-lsp-installer doesn't know anything about null-ls.
+
+## Both nvim-lspinstall and nvim-lsp-installer are installed
+
+Goldsmith will make a best-effort to determine how a Goldsmith managed server should be configured.
 
 # Reporting Problems / Asking Questions
 Goldsmith is very new. It works for the author, but does it work for you? If not, please consider [asking a 
