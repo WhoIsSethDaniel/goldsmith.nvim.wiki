@@ -42,4 +42,5 @@ A default set of capabilities is set using vim.lsp.protocol.make_client_capabili
 capabilities.textDocument.completion.completionItem.snippetSupport is set to true. This must be set if you want to use postfix completions.
 
 # on_attach
-For all servers that Goldsmith supports a default on_attach function will be provided.
+For all servers that Goldsmith supports a default on_attach function will be provided. It will also wrap any given
+on_attach function. This ensures that the user's on_attach will run while also running the Goldsmith on_attach code.
