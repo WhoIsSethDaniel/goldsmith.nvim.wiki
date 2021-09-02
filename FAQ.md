@@ -19,7 +19,7 @@ Two good options for debugging Go code are:
 * [nvim-dap](https://github.com/mfussenegger/nvim-dap)
 * [vimspector](https://github.com/puremourning/vimspector)
 
-# startup and/or :checkhealth mentions a plugin named FixCursorHold. Why do I need this?
+# :checkhealth mentions a plugin named FixCursorHold. Why do I need this?
 
 There is a bug in recent Neovim (see [here](https://github.com/neovim/neovim/issues/12587)) that affects the CursorHold and CursorHoldI events. Goldsmith makes use of these events and if they are broken some of Goldsmith
 will not work as intended. This plugin fixes this problem.
