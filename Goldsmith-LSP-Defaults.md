@@ -38,8 +38,13 @@ require('lspconfig.util').root_pattern('go.work', 'go.mod', '.git') or require('
 ```
 
 # capabilities
-A default set of capabilities is set using vim.lsp.protocol.make_client_capabilities(). 
-capabilities.textDocument.completion.completionItem.snippetSupport is set to true. This must be set if you want to use postfix completions.
+A default set of capabilities is set using vim.lsp.protocol.make_client_capabilities(). There are a few capabilities
+that are set by Goldsmith:
+```lua
+capabilities.textDocument.completion.completionItem.snippetSupport = true
+capabilities.textDocument.completion.completionItem.preselectSupport = true
+capabilities.textDocument.completion.completionItem.commitCharactersSupport = true
+```
 
 # on_attach
 For all servers that Goldsmith supports a default on_attach function will be provided. It will also wrap any given
