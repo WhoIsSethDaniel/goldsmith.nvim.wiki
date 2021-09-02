@@ -7,7 +7,7 @@ To file a bug report go [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim
 
 Please submit feature requests [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim/discussions).
 
-# Do you have plans to supprt vim-ultest?
+# Do you have plans to support vim-ultest?
 
 Yes. As of now the details are sketchy.
 
