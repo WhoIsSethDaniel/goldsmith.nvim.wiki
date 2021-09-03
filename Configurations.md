@@ -71,7 +71,7 @@ gofumpt and codelenses.gc_details.
 You can pass anything that you would have also passed to lspconfig. 
 
 When you pass configuration to Goldsmith you *do not* (and *should not*) need to call lspconfig's setup() function for that server.
-Goldsmith will do this for you.
+Goldsmith will do this for you. You also are not required to call Goldsmith's setup().
 
 If you are also using lspinstall you will still want to call its setup().
 
@@ -100,7 +100,7 @@ appropriate Go-related formatters and linters to the configuration and then will
 You can pass anything that you would have also passed to lspconfig. 
 
 When you pass configuration to Goldsmith you *do not* (and *should not*) need to call lspconfig's setup() function for that server.
-Goldsmith will do this for you.
+Goldsmith will do this for you. You are also not required to call Goldsmith's setup().
 
 If you are also using lspinstall you will still want to call its setup().
 
@@ -141,7 +141,7 @@ require'goldsmith'.config({
 local function setup_servers()
   local servers = { 'gopls', 'efm', 'null-ls', 'clangd' }
   for _, server in pairs(servers) do
-    if not require('goldsmith').setup(server) then
+    if not require('goldsmith').needed(server) then
       local config = get_config(server) 
       require('lspconfig')[server].setup(config)
     end
@@ -151,9 +151,8 @@ end
 setup_servers()
 ```
 The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
-One important thing to note is that require('goldsmith').setup(server) in the above will return *false* if the given
+One important thing to note is that require('goldsmith').needed(server) in the above will return *false* if the given
 server is not one that Goldsmith is familiar with. It returns true otherwise.
-
 
 ## With lspinstall
 Scenario: We want Goldsmith to configure our Go-related servers, but we also have other servers that
@@ -200,7 +199,7 @@ local function setup_servers()
   table.insert(servers, 'clangd')
 
   for _, server in pairs(servers) do
-    if not require('goldsmith').setup(server) then
+    if not require('goldsmith').needed(server) then
       local config = get_config(server)
       require('lspconfig')[server].setup(config)
     end
@@ -210,7 +209,7 @@ end
 setup_servers()
 ```
 The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
-One thing to note is that require('goldsmith').setup(server) in the above will return *false* if the given
+One thing to note is that require('goldsmith').needed(server) in the above will return *false* if the given
 server is not one that Goldsmith is familiar with. It returns true otherwise.
 
 ## With nvim-lsp-installer
@@ -251,22 +250,18 @@ local function setup_servers()
   local servers = require'nvim-lsp-installer'.get_installed_servers()
 
   for _, server in pairs(servers) do
-    if not require('goldsmith').setup(server.name) then
+    if not require('goldsmith').needed(server.name) then
       local config = get_config(server.name)
       server:setup(config)
     end
   end
-  require('goldsmith').setup 'null-ls'
 end
 
 setup_servers()
 ```
 The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
-One thing to note is that require('goldsmith').setup(server) in the above will return *false* if the given
+One thing to note is that require('goldsmith').needed(server) in the above will return *false* if the given
 server is not one that Goldsmith is familiar with. It returns true otherwise.
-
-Also notice the last line of the setup_servers() function calls setup() explicitly on null-ls. This is 
-required since nvim-lsp-installer doesn't know anything about null-ls.
 
 ## Both nvim-lspinstall and nvim-lsp-installer are installed
 
