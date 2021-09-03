@@ -31,9 +31,7 @@ If you are using nvim-lsp-installer Goldsmith will call its setup() for you (exa
 require 'goldsmith'.config({ autoconfig = false })
 ```
 This turns off auto configuration. Turning off auto configuration will ensure that Goldsmith will not attempt to configure
-any supported LSP servers. It also means that at least a few features will not be supported. 
-
-If you are also using lspinstall you will still want to call its setup().
+any supported LSP servers. This is not recommended as it means that at least a few features will not be supported.
 
 # More Complex Configurations
 You can pass complete configurations for gopls and null-ls to Goldsmith. Some editing will be done by Goldsmith but no value
@@ -159,7 +157,7 @@ server is not one that Goldsmith is familiar with. It returns true otherwise.
 
 ## With lspinstall
 Scenario: We want Goldsmith to configure our Go-related servers, but we also have other servers that
-we do want lspconfig to configure *and* we have lspinstall installed. 
+we want lspconfig to configure *and* we have lspinstall installed. 
 
 The below assumes the following servers are installed by lspinstall: gopls, efm.
 The below assumes the following servers are installed manually: null-ls, clangd.
