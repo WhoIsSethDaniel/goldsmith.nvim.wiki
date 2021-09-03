@@ -152,7 +152,8 @@ setup_servers()
 ```
 The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
 One important thing to note is that require('goldsmith').needed(server) in the above will return *false* if the given
-server is not one that Goldsmith is familiar with. It returns true otherwise.
+server is not one that Goldsmith is familiar with. It returns true otherwise. It can be used to more easily skip over 
+Goldsmith-supported servers when configuring a large number of servers.
 
 ## With lspinstall
 Scenario: We want Goldsmith to configure our Go-related servers, but we also have other servers that
@@ -210,7 +211,8 @@ setup_servers()
 ```
 The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
 One thing to note is that require('goldsmith').needed(server) in the above will return *false* if the given
-server is not one that Goldsmith is familiar with. It returns true otherwise.
+server is not one that Goldsmith is familiar with. It returns true otherwise. It can be used to more easily 
+skip over Goldsmith-supported servers when configuring a large number of servers.
 
 ## With nvim-lsp-installer
 Scenario: We want Goldsmith to configure our Go-related servers, but we also have other servers that
@@ -255,13 +257,15 @@ local function setup_servers()
       server:setup(config)
     end
   end
+  require'lspconfig'.clangd.setup{}
 end
 
 setup_servers()
 ```
 The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
 One thing to note is that require('goldsmith').needed(server) in the above will return *false* if the given
-server is not one that Goldsmith is familiar with. It returns true otherwise.
+server is not one that Goldsmith is familiar with. It returns true otherwise. It can be used to more easily
+skip over Goldsmith-supported servers when configuring a large number of servers.
 
 ## Both nvim-lspinstall and nvim-lsp-installer are installed
 
