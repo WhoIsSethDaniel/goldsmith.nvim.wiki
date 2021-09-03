@@ -71,7 +71,7 @@ gofumpt and codelenses.gc_details.
 You can pass anything that you would have also passed to lspconfig. 
 
 When you pass configuration to Goldsmith you *do not* (and *should not*) need to call lspconfig's setup() function for that server.
-Goldsmith will do this for you. You also are not required to call Goldsmith's setup().
+Goldsmith will do this for you.
 
 If you are also using lspinstall you will still want to call its setup().
 
@@ -100,7 +100,7 @@ appropriate Go-related formatters and linters to the configuration and then will
 You can pass anything that you would have also passed to lspconfig. 
 
 When you pass configuration to Goldsmith you *do not* (and *should not*) need to call lspconfig's setup() function for that server.
-Goldsmith will do this for you. You are also not required to call Goldsmith's setup().
+Goldsmith will do this for you.
 
 If you are also using lspinstall you will still want to call its setup().
 
