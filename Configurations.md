@@ -8,7 +8,8 @@ lua<<EOF
 EOF
 ```
 # Supported LSP Servers
-At the time of this writing Goldsmith supports two LSP servers: gopls and null-ls.
+At the time of this writing Goldsmith supports two LSP servers: gopls and null-ls. For the best experience when using
+Goldsmith you should use both services.
 
 # Defaults
 Goldsmith can configure all services for you, and even when it doesn't do all the work it can edit your configuration. See the [defaults](https://github.com/WhoIsSethDaniel/goldsmith.nvim/wiki/Goldsmith-LSP-Defaults) page for information on the defaults that Goldsmith provides.
@@ -21,6 +22,9 @@ require 'goldsmith'.config()
 This will configure all supported LSP servers automatically. This includes running lspconfig's setup() for each server
 Goldsmith configures. If you already have configuration for gopls and/or null-ls this is likely not what you want to do.
 You especially never want to run lspconfig's setup() more than once on the same server.
+
+Running Goldsmith's config() is not required. If you do not run config() it is the same as running config() with no
+arguments. That is, you get all the defaults.
 
 If you are also using lspinstall you will still want to call its setup().
 
