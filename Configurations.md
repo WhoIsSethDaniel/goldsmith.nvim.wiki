@@ -21,7 +21,7 @@ require 'goldsmith'.config()
 ```
 This will configure all supported LSP servers automatically. This includes running lspconfig's setup() for each server
 Goldsmith configures. If you already have configuration for gopls and/or null-ls this is likely not what you want to do.
-You especially never want to run lspconfig's setup() more than once on the same server.
+You especially never want to run lspconfig's setup() more than once for the same server.
 
 Running Goldsmith's config() is not required. If you do not run config() it is the same as running config() with no
 arguments. That is, you get all the defaults.
