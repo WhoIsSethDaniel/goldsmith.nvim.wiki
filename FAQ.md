@@ -9,7 +9,8 @@ Please submit feature requests [here](https://github.com/WhoIsSethDaniel/goldsmi
 
 # Do you have plans to support vim-ultest?
 
-Yes. As of now the details are sketchy.
+No. vim-test integration is currently lagging behind native testing and it is doubtful that vim-ultest will be
+integrated any time soon, if ever.
 
 # Why no debugging? What should be used for debugging?
 
