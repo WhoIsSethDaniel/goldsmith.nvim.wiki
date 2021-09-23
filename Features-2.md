@@ -2,10 +2,9 @@
 
 The following shows Goldsmith's ability to highlight the symbol underneath the cursor. This can be turned on by default, but for this demo
 it is turned off until the user enters ":GoSymHighlightOn" and you see that, as the user moves around, the symbol under the cursor is 
-highlighted throughout the code. (sorry for the poor highlighting, the theme being used only underlines the symbol.) When the user enters
-":GoSymHighlightOff" the symbol highlighting is turned off.
+highlighted throughout the code. When the user enters ":GoSymHighlightOff" the symbol highlighting is turned off.
 
-![Goldsmith symbol highlighting](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-symhighlight-1.gif)
+![Goldsmith symbol highlighting](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-symhighlight-2.gif)
 
 # Documentation and Help
 
