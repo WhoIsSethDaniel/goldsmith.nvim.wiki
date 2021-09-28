@@ -9,3 +9,9 @@ The following screencast shows Goldsmith can annotate the current buffer after r
 The following screencast shows Goldsmith's statusline integration. The statusline starts off with 'G--' which shows that Goldsmith help to manage this buffer and that there is no coverage data for the open file. The user then runs ":GoCoverage" and the statusline changes to show that the job is running. It shows both that 1 job is running and a short description of that job. When the job completes the statusline shows that there is coverage data available for the current buffer.
 
 ![Goldsmith statusline example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-statusline-1.gif)
+
+# Convert JSON to Go Struct
+
+The following screencast shows Goldsmith's ability to take JSON and convert it to a Go struct. Goldsmith can do this in several ways. The way shown here is a JSON struct in the document that is visually selected and then the user runs ":GoToStruct" and the visual selection is converted to the Go struct. Notice that the JSON is commented out, :GoToStruct can deal with JSON that is in comments (or not). Other ways this can work: by default :GoToStruct, if there is no visual selection, will read from the + register and will use the JSON there (if any) to create the JSON struct. There is also a second command: :GoToStructReg which works the same as :GoToStruct, but will write the Go struct to the * register (by default).
+
+![Goldsmith JSON-to-struct example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-tostruct-1.gif)
