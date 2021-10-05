@@ -7,12 +7,9 @@ To file a bug report go [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim
 
 Please submit feature requests [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim/discussions).
 
-# Do you have plans to support vim-ultest? What's the status of vim-test integration?
+# Do you have plans to support vim-test or vim-ultest?
 
-No. vim-test integration is currently lagging behind native testing and it is doubtful that vim-ultest will be
-integrated any time soon, if ever. 
-
-vim-test may be removed at some point. As of right now the fate of vim-test integration is unknown.
+No.  vim-test was integrated at one point, but fell into disrepair because it was unused. vim-ultest integration at one point was planned, but all testing efforts are with the native testing framework now.
 
 # Why no debugging? What should be used for debugging?
 
