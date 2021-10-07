@@ -6,9 +6,9 @@ The following screencast shows Goldsmith can annotate the current buffer after r
 
 # Statusline Integration
 
-The following screencast shows Goldsmith's statusline integration. The statusline starts off with 'G--' which shows that Goldsmith help to manage this buffer and that there is no coverage data for the open file. The user then runs ":GoCoverage" and the statusline changes to show that the job is running. It shows both that 1 job is running and a short description of that job. When the job completes the statusline shows that there is coverage data available for the current buffer.
+The following screencast shows Goldsmith's statusline integration. The statusline starts off with 🇬 🌞╌ which shows that Goldsmith helps to manage this buffer (🇬 ), that everything appears okay (🌞), and that there is no coverage data for the open file (╌). The user then runs ":GoCoverage" and the statusline changes to show that the job is running. It shows both that 1 job is running and a short description of that job. When the job completes the statusline shows that there is coverage data available for the current buffer using ⨁ .
 
-![Goldsmith statusline example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-statusline-1.gif)
+![Goldsmith statusline example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-statusline-2.gif)
 
 # Convert JSON to Go Struct
 
