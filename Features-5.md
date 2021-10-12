@@ -15,3 +15,5 @@ The following screencast shows Goldsmith's statusline integration. The statuslin
 The following screencast shows Goldsmith's ability to take JSON and convert it to a Go struct. Goldsmith can do this in several ways. The way shown here is a JSON struct in the document that is visually selected and then the user runs ":GoToStruct" and the visual selection is converted to the Go struct. Notice that the JSON is commented out, :GoToStruct can deal with JSON that is in comments (or not). Other ways this can work: by default :GoToStruct, if there is no visual selection, will read from the + register and will use the JSON there (if any) to create the JSON struct. There is also a second command: :GoToStructReg which works the same as :GoToStruct, but instead of writing the generated struct to the buffer will write it to the * register (by default).
 
 ![Goldsmith JSON-to-struct example](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-tostruct-1.gif)
+
+[GO TO PAGE 6  --->](https://github.com/WhoIsSethDaniel/goldsmith.nvim/wiki/Features-6)
