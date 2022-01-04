@@ -159,65 +159,6 @@ One important thing to note is that require('goldsmith').needed(server) in the a
 server is not one that Goldsmith is familiar with. It returns true otherwise. It can be used to more easily skip over 
 Goldsmith-supported servers when configuring a large number of servers.
 
-## With lspinstall
-Scenario: We want Goldsmith to configure our Go-related servers, but we also have other servers that
-we want lspconfig to configure *and* we have lspinstall installed. 
-
-The below assumes the following servers are installed by lspinstall: gopls, efm.
-The below assumes the following servers are installed manually: null-ls, clangd.
-```lua
-require'goldsmith'.config({
-  ...
-  gopls = {
-     config = function()
-       return {
-         settings = {
-           gopls = {
-             gofumpt = false,
-             semanticTokens = true,
-             codelenses = {
-               gc_details = false
-             }
-           }
-         }
-       }
-     end
-  },
-  null = {
-    config  = function()
-      return { sources = { fmt.stylua, diag.shellcheck, fmt.shfmt } }
-    end
-  },
-  ...
-})
-
-[...]
-
-local function setup_servers()
-  require('lspinstall').setup()
-
-  -- get all installed servers
-  local servers = require('lspinstall').installed_servers()
-
-  -- add manually installed servers
-  table.insert(servers, 'null-ls')
-  table.insert(servers, 'clangd')
-
-  for _, server in pairs(servers) do
-    if not require('goldsmith').needed(server) then
-      local config = get_config(server)
-      require('lspconfig')[server].setup(config)
-    end
-  end
-end
-
-setup_servers()
-```
-The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
-One thing to note is that require('goldsmith').needed(server) in the above will return *false* if the given
-server is not one that Goldsmith is familiar with. It returns true otherwise. It can be used to more easily 
-skip over Goldsmith-supported servers when configuring a large number of servers.
-
 ## With nvim-lsp-installer
 Scenario: We want Goldsmith to configure our Go-related servers, but we also have other servers that
 we do want lspconfig to configure *and* we have nvim-lsp-installer installed. 
@@ -267,13 +208,9 @@ end
 setup_servers()
 ```
 The above is a fairly complete example of how you can setup your servers with the help of Goldsmith.
-One thing to note is that require('goldsmith').needed(server) in the above will return *false* if the given
+One thing to note is that require('goldsmith').needed(server.name) in the above will return *false* if the given
 server is not one that Goldsmith is familiar with. It returns true otherwise. It can be used to more easily
 skip over Goldsmith-supported servers when configuring a large number of servers.
-
-## Both nvim-lspinstall and nvim-lsp-installer are installed
-
-Goldsmith will make a best-effort to determine how a Goldsmith managed server should be configured.
 
 # Reporting Problems / Asking Questions
 Goldsmith is very new. It works for the author, but does it work for you? If not, please consider [asking a 
