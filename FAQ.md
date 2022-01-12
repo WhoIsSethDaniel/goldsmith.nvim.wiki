@@ -15,8 +15,9 @@ No.  vim-test was integrated at one point, but fell into disrepair because it wa
 
 There are good options for debugging already and there is little reason to add bespoke debugging to Goldsmith. If there is an interesting way to integrate Goldsmith with any debugging plugin then there is interest in doing it.
 
-Two good options for debugging Go code are:
+Some good options for debugging Go code are:
 * [nvim-dap](https://github.com/mfussenegger/nvim-dap)
+    * [dap-go](https://github.com/yriveiro/dap-go.nvim)
 * [vimspector](https://github.com/puremourning/vimspector)
 
 # :checkhealth mentions a plugin named FixCursorHold. Why do I need this?
