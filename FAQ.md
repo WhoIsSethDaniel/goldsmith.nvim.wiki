@@ -17,7 +17,8 @@ There are good options for debugging already and there is little reason to add b
 
 Some good options for debugging Go code are:
 * [nvim-dap](https://github.com/mfussenegger/nvim-dap)
-    * [dap-go](https://github.com/yriveiro/dap-go.nvim)
+    * [dap-go.nvim](https://github.com/yriveiro/dap-go.nvim)
+    * [nvim-dap-go](https://github.com/leoluz/nvim-dap-go)
 * [vimspector](https://github.com/puremourning/vimspector)
 
 # :checkhealth mentions a plugin named FixCursorHold. Why do I need this?
