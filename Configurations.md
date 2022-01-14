@@ -19,14 +19,12 @@ Goldsmith can configure all services for you, and even when it doesn't do all th
 ```lua
 require 'goldsmith'.config()
 ```
-This will configure all supported LSP servers automatically. This includes running lspconfig's setup() for each server
+This will configure all supported LSP servers automatically. This includes running lspconfig's setup() or null's setup() for each server
 Goldsmith configures. If you already have configuration for gopls and/or null-ls this is likely not what you want to do.
 You especially never want to run lspconfig's setup() more than once for the same server.
 
 Running Goldsmith's config() is not required. If you do not run config() it is the same as running config() with no
 arguments. That is, you get all the defaults.
-
-If you are also using lspinstall you will still want to call its setup().
 
 If you are using nvim-lsp-installer Goldsmith will call its setup() for you (examples below).
 
@@ -77,8 +75,6 @@ You can pass anything that you would have also passed to lspconfig.
 When you pass configuration to Goldsmith you *do not* (and *should not*) need to call lspconfig's setup() function for that server.
 Goldsmith will do this for you.
 
-If you are also using lspinstall you will still want to call its setup().
-
 ## Custom null-ls Configuration
 If you want to pass a pre-existing null-ls configuration to null-ls or you simply want to slightly tweak the Goldsmith configuration
 for null-ls you can do this:
@@ -86,6 +82,7 @@ for null-ls you can do this:
 require'goldsmith'.config({
   ...
   null = {
+    run_setup = true,  -- this is the default
     config = {
       sources = { 
         fmt.stylua,
@@ -99,14 +96,10 @@ require'goldsmith'.config({
 })
 ```
 The above tells null-ls to run a number of other formatters and linters that the user is interested in. Goldsmith will add the
-appropriate Go-related formatters and linters to the configuration and then will call lspconfig's setup() function.
+appropriate Go-related formatters and linters to the configuration and then will call null's setup() function. You can
+also set null.run_setup to false. This means that Goldsmith will not run null's setup function and you must do so.
 
-You can pass anything that you would have also passed to lspconfig. 
-
-When you pass configuration to Goldsmith you *do not* (and *should not*) need to call lspconfig's setup() function for that server.
-Goldsmith will do this for you.
-
-If you are also using lspinstall you will still want to call its setup().
+You can pass anything that you would have also passed to null's setup function.
 
 # Complete Examples
 ## With just lspconfig
