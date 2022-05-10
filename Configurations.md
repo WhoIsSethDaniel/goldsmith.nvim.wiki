@@ -26,8 +26,6 @@ You especially never want to run lspconfig's setup() more than once for the same
 Running Goldsmith's config() is not required. If you do not run config() it is the same as running config() with no
 arguments. That is, you get all the defaults.
 
-If you are using nvim-lsp-installer Goldsmith will call its setup() for you (examples below).
-
 ## Configure Nothing For Me
 ```lua
 require 'goldsmith'.config({ autoconfig = false })
@@ -192,7 +190,7 @@ local function setup_servers()
   for _, server in pairs(servers) do
     if not require('goldsmith').needed(server.name) then
       local config = get_config(server.name)
-      server:setup(config)
+      require'lspconfig'.[server.name].setup(config)
     end
   end
   require'lspconfig'.clangd.setup{}
