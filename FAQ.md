@@ -1,4 +1,6 @@
-# Inlay hints don't look like they do in VSCode
+# Inlay hints don't look like they do in VSCode / don't work
+
+*You must have gopls 0.9.0 or greater for inlay hints to work.*
 
 Currently Neovim does not have support for in-line virtual text. Eventually it will. If you are interested in
 knowing when this happens or want to know more about this topic you may want to follow [this issue](https://github.com/neovim/neovim/pull/9496) or [this issue](https://github.com/neovim/neovim/issues/18086).
