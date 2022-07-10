@@ -7,7 +7,11 @@ The following screencast shows Goldsmith's telescope integration. In the demo th
 # Inlay Hints
 
 There was some trouble making screen captures so here are two screen shots showing the inlay hints support. Please see
-the [FAQ entry]() about inlay hints.
+the [FAQ entry](https://github.com/WhoIsSethDaniel/goldsmith.nvim/wiki/FAQ#inlay-hints-dont-look-like-they-do-in-vscode) about inlay hints.
+
+By default inlay hints are turned off. To turn them on for the current buffer you can type `:GoInlayHintsOn`. The
+in-neovim documentation gives more details about turning them on permanently and any options you can use to modifiy
+their behavior.
 
 This one shows the inlay hints for the const() declaration:
 ![Inlay hints for const()](https://github.com/WhoIsSethDaniel/public-assets/blob/main/goldsmith-inlay-hints-1.png)
