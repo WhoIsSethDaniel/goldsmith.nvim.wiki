@@ -1,3 +1,10 @@
+# Inlay hints don't look like they do in VSCode
+
+Currently Neovim does not have the support for in-line virtual text. Eventually it will. If you are interested in
+knowing when this happens or want to know more about this topic you may want to follow [this issue](https://github.com/neovim/neovim/pull/9496) or [this bug](https://github.com/neovim/neovim/issues/18086).
+Once inlay hints is a part of Neovim the Goldsmith inlay hints code will be redundant and will be removed. Until then
+the inlay hints are what you see [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim/wiki/Features-6#inlay-hints). The code is modified from the [rust-tools](https://github.com/simrat39/rust-tools.nvim) inlay hints code.
+
 # X isn't working like I think it should. Have I found a bug? Is this intended?
 
 Please ask questions [here](https://github.com/WhoIsSethDaniel/goldsmith.nvim/discussions). Often it is best to start off asking a question and, if it is discovered to be a bug, file a bug report.
