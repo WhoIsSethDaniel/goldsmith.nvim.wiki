@@ -2,7 +2,7 @@
 
 ## Inlay hints don't look like they do in VSCode / don't work
 
-*You must have gopls 0.9.0 or greater for inlay hints to work.*
+_You must have gopls 0.9.0 or greater for inlay hints to work._
 
 Currently Neovim does not have support for in-line virtual text. Eventually it will. If you are interested in knowing
 when this happens or want to know more about this topic you may want to follow [this
@@ -26,7 +26,7 @@ Please submit feature requests [here](https://github.com/WhoIsSethDaniel/goldsmi
 
 ## Do you have plans to support vim-test or vim-ultest?
 
-No.  vim-test was integrated at one point, but fell into disrepair because it was unused. vim-ultest integration at one
+No. vim-test was integrated at one point, but fell into disrepair because it was unused. vim-ultest integration at one
 point was planned, but all testing efforts are with the native testing framework now.
 
 ## Why no debugging? What should be used for debugging?
@@ -36,16 +36,19 @@ is an interesting way to integrate Goldsmith with any debugging plugin then ther
 
 Some good options for debugging Go code are:
 
-* [nvim-dap](https://github.com/mfussenegger/nvim-dap)
-  * [dap-go.nvim](https://github.com/yriveiro/dap-go.nvim)
-  * [nvim-dap-go](https://github.com/leoluz/nvim-dap-go)
-* [vimspector](https://github.com/puremourning/vimspector)
+- [nvim-dap](https://github.com/mfussenegger/nvim-dap)
+  - [dap-go.nvim](https://github.com/yriveiro/dap-go.nvim)
+  - [nvim-dap-go](https://github.com/leoluz/nvim-dap-go)
+- [vimspector](https://github.com/puremourning/vimspector)
 
 ## :checkhealth mentions a plugin named FixCursorHold. Why do I need this?
 
 There is a bug in recent Neovim (see [here](https://github.com/neovim/neovim/issues/12587)) that affects the CursorHold
 and CursorHoldI events. Goldsmith makes use of these events and if they are broken some of Goldsmith will not work as
 intended. This plugin fixes this problem.
+
+**If you are using Neovim >= 0.8.0**: this plugin is no longer required. See [here](https://github.com/neovim/neovim/pull/20198)
+for the PR and more information.
 
 ## Auto-completion does not work / There is no auto-completion / There is no method completion / There are no suggestions
 
@@ -54,8 +57,8 @@ built-in Neovim completion (which is not automatic).
 
 Instead you may want to install a completion plugin. Some suggestions are:
 
-* [nvim-compe](https://github.com/hrsh7th/nvim-compe)
-* [nvim-cmp](https://github.com/hrsh7th/nvim-cmp)
+- [nvim-compe](https://github.com/hrsh7th/nvim-compe)
+- [nvim-cmp](https://github.com/hrsh7th/nvim-cmp)
 
 ## Do you plan on supporting efm or diagnosticls or any other generic third-party LSP server?
 
